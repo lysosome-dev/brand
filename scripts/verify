@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Runs the same check as the tokens CI workflow: tokens.css must match tokens.json.
+# Runs the same check as the tokens CI workflow: tokens.css and brand.json must match their sources.
 # No network, no side effects. Needs Node 22+.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 command -v node >/dev/null || { echo "node is required (v22+)" >&2; exit 1; }
 echo "==> tokens.css is generated from tokens.json"
 node scripts/build-tokens.mjs --check
+echo "==> brand.json is generated from tokens.json + tokens/voice.json and its paths exist"
+node scripts/build-brand.mjs --check
 echo "verify: ok"
