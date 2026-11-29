@@ -114,6 +114,7 @@ its built-in example data (synthetic: home is `/Users/me`, and the sidebar is la
 | [`app-shots/worktrees-dark.png`](app-shots/worktrees-dark.png) | the labeled list: REMOVABLE / REVIEW worktrees per coding agent, unpushed and uncommitted work left alone | 2560×1680 |
 | [`app-shots/models-dark.png`](app-shots/models-dark.png) | the model library: Ollama, Hugging Face, LM Studio, Whisper, simulator runtimes, with re-download cost | 2560×1680 |
 | [`app-shots/caches-dark.png`](app-shots/caches-dark.png) | caches & tools | 2560×1680 |
+| [`app-shots/caches-compact-dark.png`](app-shots/caches-compact-dark.png) | caches & tools in a narrow 960 px window, so name, size and safety pill sit close together for phone-width ads; secondary text a little brighter. Heading + five package-cache rows (pnpm to Homebrew): [x, y, w, h] = [0.271, 0.050, 0.682, 0.836] | 1920×1400 |
 | [`app-shots/models-ai-dark.png`](app-shots/models-ai-dark.png) | the model library with the AI models filter and Largest sort: Ollama, Hugging Face and LM Studio by size, no runtimes or images | 2560×1680 |
 | [`app-shots/overview-calm-dark.png`](app-shots/overview-calm-dark.png) | main window overview on a disk that isn't about to fill (`?calm`): no forecast banner, 257 GB safe to reclaim as the one "safe" number | 2560×1680 |
 

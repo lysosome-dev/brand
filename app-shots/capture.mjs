@@ -3,7 +3,8 @@
 // The URL is the desktop app's own UI (its React front end) served outside the Tauri
 // shell, e.g. `vite preview` of a build. Outside Tauri the app runs on its built-in
 // example data: synthetic and deterministic, with no real paths (home is /Users/me).
-// Window sizes are the app's own (main 1280x840, menu bar popover 380x580).
+// Window sizes are the app's own (main 1280x840, menu bar popover 380x580), plus
+// one narrow 960x700 main window for the compact caches shot.
 import { chromium } from "playwright";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,6 +52,17 @@ await main.getByRole("button", { name: "AI models", exact: true }).click();
 await main.getByRole("button", { name: "Largest", exact: true }).click();
 await main.waitForTimeout(400);
 await shot(main, "models-ai-dark");
+
+// Compact Caches & tools for small ad formats: a narrow window, so name, idle, size and
+// safety pill sit close together instead of spread across a 1280 px table. Only the
+// capture's theme changes: secondary text (commands, paths, "idle", counts) is a little
+// brighter so it survives being scaled down to a phone-width ad.
+const compact = await open("", 960, 700);
+await compact.keyboard.press("Meta+5");
+await compact.waitForTimeout(600);
+await compact.addStyleTag({ content: ":root { --muted: #c3b9d6; --faint: #968bab; }" });
+await compact.waitForTimeout(100);
+await shot(compact, "caches-compact-dark");
 
 // A calm overview: `?calm` is example data whose disk isn't about to fill, so there is
 // no forecast banner and "safe to reclaim" is the one number on screen.
