@@ -231,6 +231,7 @@
     "models": "app-shots/models-dark.png",
     "caches": "app-shots/caches-dark.png",
     "modelsAi": "app-shots/models-ai-dark.png",
+    "cachesCompact": "app-shots/caches-compact-dark.png",
     "overviewCalm": "app-shots/overview-calm-dark.png",
     "label": "example data"
   },
