@@ -42,4 +42,18 @@ for (const [key, name] of [["2", "worktrees-dark"], ["4", "models-dark"], ["5", 
   await main.waitForTimeout(600);
   await shot(main, name);
 }
+
+// Ad variants. AI models only, largest first: Ollama, Hugging Face and LM Studio, no
+// simulator runtimes or container images.
+await main.keyboard.press("Meta+4");
+await main.waitForTimeout(300);
+await main.getByRole("button", { name: "AI models", exact: true }).click();
+await main.getByRole("button", { name: "Largest", exact: true }).click();
+await main.waitForTimeout(400);
+await shot(main, "models-ai-dark");
+
+// A calm overview: `?calm` is example data whose disk isn't about to fill, so there is
+// no forecast banner and "safe to reclaim" is the one number on screen.
+const calm = await open("?calm", 1280, 840);
+await shot(calm, "overview-calm-dark");
 await browser.close();

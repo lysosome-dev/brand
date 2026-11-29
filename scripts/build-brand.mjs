@@ -89,6 +89,9 @@ const brand = {
     worktrees: "app-shots/worktrees-dark.png",
     models: "app-shots/models-dark.png",
     caches: "app-shots/caches-dark.png",
+    // Ad variants: AI models only, largest first; overview with no forecast banner.
+    modelsAi: "app-shots/models-ai-dark.png",
+    overviewCalm: "app-shots/overview-calm-dark.png",
     label: "example data",
   },
   guidelines: "BRAND.md",
