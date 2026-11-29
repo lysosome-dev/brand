@@ -266,5 +266,10 @@ from a sibling `../brand` checkout or downloads it from a pinned commit.
 </picture>
 ```
 
+**Tools and agents (ad templates, generators).** Read [`brand.json`](brand.json): flat hex
+colors per theme, font files, logo paths, voice do/don't and approved copy in one file,
+generated from `tokens.json` and `tokens/voice.json`. Change the sources, never brand.json.
+Keep `tokens/voice.json` in step with the voice, naming and copy sections above.
+
 **Native code (the Mac app, the CLI).** Read `tokens.json` directly. Colors are hex strings
 under `$value` (dark) and `$extensions["dev.lysosome.modes"].light`.

@@ -6,7 +6,9 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
-    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "tokens:check": "node scripts/build-tokens.mjs --check && node scripts/build-brand.mjs --check",
+    "brand": "node scripts/build-brand.mjs",
+    "demo": "terminal/record-demo.sh",
     "logo": "python3 scripts/build_logo.py && scripts/export-png.sh",
     "render": "node scripts/render-social.mjs"
   },

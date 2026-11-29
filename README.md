@@ -77,6 +77,23 @@ Real `lysosome scan` output, captured from a synthetic demo tree
 projects), `scan-full-*.svg` (with the suggested cleanup commands), each in dark and light,
 plus PNGs at 2×.
 
+### Demo recording
+
+[`terminal/demo-dark.cast`](terminal/demo-dark.cast) is a ~12 s
+[asciicast v2](https://docs.asciinema.org/manual/asciicast/v2/) of a real `lysosome scan` followed by a real
+`lysosome clean --yes` on the same synthetic tree: real output, real timing, the command typed is the command
+run. It is the source for demo videos and ads (ad templates render it, for example with Remotion);
+[`terminal/demo-dark.mp4`](terminal/demo-dark.mp4) is a preview. Recorded by
+[`terminal/record-demo.sh`](terminal/record-demo.sh), which keeps everything inside a scratch folder (its own
+`HOME` and Trash) and refuses to write a recording that still contains the scratch path or your user name.
+
+## Brand file for tools
+
+[`brand.json`](brand.json) is the whole brand in one flat file for tools such as ad and social templates: colors per theme
+as hex, fonts with their files, logo paths, voice do/don't, naming, approved copy and the demo recording. It is
+generated from `tokens/tokens.json` and [`tokens/voice.json`](tokens/voice.json) by `npm run brand`; CI checks
+it is current and that every path in it exists.
+
 ## Tokens
 
 [`tokens/tokens.json`](tokens/tokens.json) uses the W3C Design Tokens format; light-theme
@@ -103,6 +120,8 @@ pip install fonttools brotli uharfbuzz             # once, for outlining the wor
 npm run tokens                                     # tokens.css
 npm run logo                                       # logo/svg/*.svg + logo/png/*.png (needs rsvg-convert)
 terminal/render.sh "$(which lysosome)" "$(mktemp -d)"   # terminal art (macOS)
+terminal/record-demo.sh "$(which lysosome)" "$(mktemp -d)"   # demo-dark.cast + .mp4 (macOS; brew install agg)
+npm run brand                                      # brand.json
 npm run render                                     # social/*.png, terminal/*.png
 ```
 
