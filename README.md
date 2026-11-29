@@ -87,6 +87,43 @@ run. It is the source for demo videos and ads (ad templates render it, for examp
 [`terminal/record-demo.sh`](terminal/record-demo.sh), which keeps everything inside a scratch folder (its own
 `HOME` and Trash) and refuses to write a recording that still contains the scratch path or your user name.
 
+### Full-machine scan (for ads)
+
+`scan-full-system-{dark,light}.svg` / `.png` and `scan-full-system.ansi` (dark) come from
+`lysosome scan ~/code ~/.worktrees` **without** `--no-system`, so the capture shows every
+section: worktrees, project build output, **AI models** (Ollama, Hugging Face, LM Studio),
+**Xcode**, **package caches** and **Docker**. It's made by
+[`terminal/render-full-system.sh`](terminal/render-full-system.sh) on a synthetic home
+([`make-demo-system.sh`](terminal/make-demo-system.sh) on top of `make-demo-tree.sh`).
+The scan runs under `env -i`, with HOME set to the demo home and a PATH that holds only
+`git` plus fake `docker`/`xcrun` tools that answer with synthetic data, so nothing from the
+real machine can show up. Paths are rewritten to `/Users/dev`.
+
+<img src="terminal/scan-full-system-dark.png" width="720" alt="lysosome scan of a whole developer machine: worktrees, AI models, Xcode, caches, Docker">
+
+## Mac app screenshots
+
+Dark theme, @2x PNG, in [`app-shots/`](app-shots/). They show the desktop app's real UI on
+its built-in example data (synthetic: home is `/Users/me`, and the sidebar is labeled
+`example`), at the app's own window sizes.
+
+| File | Shows | Size |
+|---|---|---|
+| [`app-shots/popover-dark.png`](app-shots/popover-dark.png) | menu bar popover: disk gauge, free space, safe-to-reclaim total, Reclaim button | 760×1160 |
+| [`app-shots/overview-dark.png`](app-shots/overview-dark.png) | main window overview: the slide, 257 GB safe to reclaim, tier totals, trial card | 2560×1680 |
+| [`app-shots/worktrees-dark.png`](app-shots/worktrees-dark.png) | the labeled list: REMOVABLE / REVIEW worktrees per coding agent, unpushed and uncommitted work left alone | 2560×1680 |
+| [`app-shots/models-dark.png`](app-shots/models-dark.png) | the model library: Ollama, Hugging Face, LM Studio, Whisper, simulator runtimes, with re-download cost | 2560×1680 |
+| [`app-shots/caches-dark.png`](app-shots/caches-dark.png) | caches & tools | 2560×1680 |
+
+<img src="app-shots/popover-dark.png" width="190" alt="menu bar popover"> <img src="app-shots/worktrees-dark.png" width="520" alt="labeled worktree list">
+
+Regenerate with [`app-shots/capture.mjs`](app-shots/capture.mjs), pointed at a local build of the
+app's UI served outside the Tauri shell (any static server; the example data turns on by itself there):
+
+```bash
+node app-shots/capture.mjs http://localhost:4106/
+```
+
 ## Brand file for tools
 
 [`brand.json`](brand.json) is the whole brand in one flat file for tools such as ad and social templates: colors per theme
@@ -122,6 +159,7 @@ npm run logo                                       # logo/svg/*.svg + logo/png/*
 terminal/render.sh "$(which lysosome)" "$(mktemp -d)"   # terminal art (macOS)
 terminal/record-demo.sh "$(which lysosome)" "$(mktemp -d)"   # demo-dark.cast + .mp4 (macOS; brew install agg)
 npm run brand                                      # brand.json
+terminal/render-full-system.sh "$(which lysosome)" "$(mktemp -d)"   # full-machine scan (macOS)
 npm run render                                     # social/*.png, terminal/*.png
 ```
 

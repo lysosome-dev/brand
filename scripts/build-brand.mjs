@@ -73,6 +73,23 @@ const brand = {
     label: "example output · synthetic demo",
     source: "terminal/record-demo.sh (real lysosome scan + clean on a synthetic tree)",
     stills: { dark: "terminal/scan-hero-dark.svg", light: "terminal/scan-hero-light.svg" },
+    // Whole-machine scan (no --no-system): worktrees, projects, AI models, Xcode, caches, Docker.
+    fullSystem: {
+      ansi: "terminal/scan-full-system.ansi",
+      dark: { svg: "terminal/scan-full-system-dark.svg", png: "terminal/scan-full-system-dark.png" },
+      light: { svg: "terminal/scan-full-system-light.svg", png: "terminal/scan-full-system-light.png" },
+      command: "lysosome scan ~/code ~/.worktrees",
+      source: "terminal/render-full-system.sh (real lysosome scan on a synthetic home with models, Xcode, caches and a fake Docker)",
+    },
+  },
+  // Mac app UI on its built-in example data, dark, @2x PNG (app-shots/capture.mjs).
+  appShots: {
+    popover: "app-shots/popover-dark.png",
+    overview: "app-shots/overview-dark.png",
+    worktrees: "app-shots/worktrees-dark.png",
+    models: "app-shots/models-dark.png",
+    caches: "app-shots/caches-dark.png",
+    label: "example data",
   },
   guidelines: "BRAND.md",
 };
@@ -83,7 +100,7 @@ const out = join(root, "brand.json");
 if (process.argv.includes("--check")) {
   const missing = [];
   JSON.stringify(brand, (k, v) => {
-    if (typeof v === "string" && /^(logo|fonts|terminal|tokens)\/[^\s]+\.[a-z0-9]+$/.test(v) && !existsSync(join(root, v))) missing.push(v);
+    if (typeof v === "string" && /^(logo|fonts|terminal|tokens|app-shots)\/[^\s]+\.[a-z0-9]+$/.test(v) && !existsSync(join(root, v))) missing.push(v);
     return v;
   });
   let current = "";

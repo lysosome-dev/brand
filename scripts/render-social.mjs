@@ -29,7 +29,7 @@ for (const [q, width, height, dpr, out] of jobs) {
   console.log(`wrote ${out} (${width * dpr}x${height * dpr})`);
 }
 // terminal PNGs: the SVGs inside a page that has JetBrains Mono loaded
-for (const name of ["scan-dark", "scan-light", "scan-hero-dark", "scan-hero-light"]) {
+for (const name of ["scan-dark", "scan-light", "scan-hero-dark", "scan-hero-light", "scan-full-system-dark", "scan-full-system-light"]) {
   const svg = pathToFileURL(path.join(root, `terminal/${name}.svg`)).href;
   const p = await browser.newPage({ deviceScaleFactor: 2 });
   const fonts = pathToFileURL(path.join(root, "fonts/jetbrains-mono-latin.woff2")).href;
