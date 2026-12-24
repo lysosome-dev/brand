@@ -13,12 +13,13 @@
       "line": "#2e2643",
       "ink": "#eee8f7",
       "muted": "#a99fbd",
-      "faint": "#6f6585",
+      "faint": "#8f84a8",
       "stain": "#ff4d7e",
       "stain-ink": "#1a0610",
       "tier-regenerable": "#6ef0b0",
       "tier-expensive": "#ffc15e",
-      "tier-review": "#92a9ff"
+      "tier-review": "#92a9ff",
+      "error": "#ff8f6b"
     },
     "light": {
       "bg": "#f6f3fa",
@@ -28,12 +29,13 @@
       "line": "#e1d9ec",
       "ink": "#1b1426",
       "muted": "#5f5573",
-      "faint": "#8d84a0",
+      "faint": "#6b6181",
       "stain": "#d11d54",
       "stain-ink": "#ffffff",
-      "tier-regenerable": "#0b8a57",
-      "tier-expensive": "#a35f00",
-      "tier-review": "#3a57d1"
+      "tier-regenerable": "#077347",
+      "tier-expensive": "#955600",
+      "tier-review": "#3a57d1",
+      "error": "#b23a12"
     }
   },
   "roles": {

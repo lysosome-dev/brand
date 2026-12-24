@@ -8,6 +8,7 @@
 //   font.family.display -> --ly-font-family-display
 // $value is the dark (default) theme; $extensions["dev.lysosome.modes"].light
 // overrides it under prefers-color-scheme: light and [data-theme="light"].
+// The shared --brand-* names are emitted too (see PORTFOLIO).
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,6 +33,10 @@ function format(type, value) {
       return [].concat(value)
         .map((s) => `${s.inset ? "inset " : ""}${dim(s.offsetX)} ${dim(s.offsetY)} ${dim(s.blur)} ${dim(s.spread)} ${s.color}`)
         .join(", ");
+    case "duration":
+      return dim(value);
+    case "cubicBezier":
+      return `cubic-bezier(${value.join(", ")})`;
     case "number":
     case "fontWeight":
     case "color":
@@ -59,6 +64,24 @@ function walk(node, path, inheritedType) {
   }
 }
 walk(JSON.parse(readFileSync(src, "utf8")), [], undefined);
+
+// Names shared by every Hub Labs product, so one tool can read any product's
+// colors the same way. Same values as the --ly-* tokens, written out literally because those tools don't resolve var().
+const PORTFOLIO = {
+  ground: "color-bg", surface: "color-surface", ink: "color-ink", muted: "color-muted", line: "color-line",
+  accent: "color-stain", "accent-ink": "color-stain-ink",
+  ok: "color-tier-regenerable", warn: "color-tier-expensive", error: "color-error",
+  "font-display": "font-family-display", "font-text": "font-family-body", "font-mono": "font-family-mono",
+  radius: "radius-md", shadow: "shadow-panel", ease: "motion-ease", dur: "motion-dur",
+};
+for (const rows of [base, light]) {
+  const values = new Map(rows.map(([n, v]) => [n, v]));
+  for (const [name, token] of Object.entries(PORTFOLIO)) {
+    const v = values.get(`--ly-${token}`);
+    if (v !== undefined) rows.push([`--brand-${name}`, v]);
+    else if (rows === base) throw new Error(`--brand-${name}: no token --ly-${token}`);
+  }
+}
 
 const decl = (rows, indent) => rows.map(([n, v]) => `${indent}${n}: ${v};`).join("\n");
 const css = `/* lysosome design tokens. GENERATED from tokens/tokens.json by scripts/build-tokens.mjs. Do not edit. */

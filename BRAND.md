@@ -10,6 +10,7 @@ How lysosome looks, sounds and names things. The source of truth for colors and 
 - [Logo](#logo)
 - [Color](#color)
 - [Typography](#typography)
+- [Motion](#motion)
 - [Imagery](#imagery)
 - [Copy blocks](#copy-blocks)
 - [Using the tokens in other repos](#using-the-tokens-in-other-repos)
@@ -53,8 +54,8 @@ how to undo it.
   ("lysosome finds…") and in titles. Never "Lysosome", "LYSOSOME" or "LysoSome".
 - The command is `lysosome` in code formatting when you mean the binary: `lysosome scan`.
 - The site and organization are **lysosome.dev**. The GitHub org is `lysosome-dev`.
-- The products are "the lysosome CLI" (open source, MIT) and "the lysosome Mac app"
-  (paid, coming soon). Don't invent sub-brands.
+- The products are "the lysosome CLI" (open source, MIT) and "lysosome for Mac" (paid). Don't invent
+  sub-brands.
 - Tier names: write **regenerable**, **expensive** (or "regenerable_expensive" when you
   mean the JSON value) and **review**. Status names in output are uppercase: `REMOVABLE`,
   `REVIEW`, `ACTIVE`, `ORPHAN`.
@@ -117,7 +118,8 @@ Dark is the default theme. Light mode follows the system unless a page pins one.
 | `color.line` | `#2e2643` | `#e1d9ec` | Borders, hairlines |
 | `color.ink` | `#eee8f7` | `#1b1426` | Primary text |
 | `color.muted` | `#a99fbd` | `#5f5573` | Secondary text |
-| `color.faint` | `#6f6585` | `#8d84a0` | Captions, labels; not for body text |
+| `color.faint` | `#8f84a8` | `#6b6181` | Captions, labels; not for body text |
+| `color.error` | `#ff8f6b` | `#b23a12` | A form error or a failed action, always with words. Never a tier, never the stain |
 
 ### Brand stain
 
@@ -136,8 +138,8 @@ marketing, it uses its stain and nothing else uses that stain.
 
 | Tier | Token | Dark | Light | Meaning |
 |------|-------|------|-------|---------|
-| regenerable | `color.tier.regenerable` | `#6ef0b0` GFP mint | `#0b8a57` | Cheap to rebuild: build output, caches, clean merged worktrees |
-| expensive (`regenerable_expensive`) | `color.tier.expensive` | `#ffc15e` amber | `#a35f00` | Costly to get back: dependencies to re-download, AI models, images |
+| regenerable | `color.tier.regenerable` | `#6ef0b0` GFP mint | `#077347` | Cheap to rebuild: build output, caches, clean merged worktrees |
+| expensive (`regenerable_expensive`) | `color.tier.expensive` | `#ffc15e` amber | `#955600` | Costly to get back: dependencies to re-download, AI models, images |
 | review | `color.tier.review` | `#92a9ff` DAPI blue-violet | `#3a57d1` | A human should look first: dirty or unpushed worktrees, volumes, archives |
 
 Rules:
@@ -148,10 +150,10 @@ Rules:
   is never the only signal.
 - Glow (`glow`: 0.55 dark, 0.2 light) belongs to fluorescent elements only: the membrane,
   tier chips, the primary button. Body text never glows.
-- Contrast on each theme's `bg`: ink, muted, stain and all dark-theme tier colors pass WCAG
-  AA for body text (4.5:1 or more). Two pass only the 3:1 large-text and UI level: `faint`
-  (3.5:1 dark, 3.2:1 light), for captions and labels only, and light-theme regenerable
-  `#0b8a57` (4.0:1), for chips, dots and bold labels, not paragraphs.
+- Contrast: every text color (ink, muted, faint, stain, error and the three tiers) passes WCAG AA for body text
+  (4.5:1) on `bg`, `surface` and `surface-2` in both themes. The one pair below it is light-theme stain on `bg-deep`
+  (4.3:1): bold labels only. The light tier colors were darkened for this in December 2026; the logo's vesicles and the
+  recorded terminal art keep the original `#0b8a57` and `#a35f00`, which are graphics, not text (3:1 or more).
 
 > Terminal note: since cli v0.3.0 the CLI colors tiers with this palette: regenerable GFP
 > mint, expensive amber, review DAPI blue-violet. Truecolor terminals (`COLORTERM=truecolor`
@@ -180,6 +182,12 @@ lede 1.2 · body 1.0625 · small 0.9 · eyebrow 0.78 · fine 0.74.
 
 Use the display face only for short headlines. Everything you can type in a terminal (a
 command, a path, a size) goes in mono.
+
+## Motion
+
+Slow under the lens, quick in the hand. In the slide, particles drift for 12 to 16 seconds and the membrane breathes
+for 9 (`motion.ease-drift`, `motion.dur-drift`). Controls answer in 180 ms (`motion.ease`, `motion.dur`). Nothing
+bounces, and nothing moves only to decorate. With `prefers-reduced-motion`, everything holds still in a finished frame.
 
 ## Imagery
 
@@ -222,14 +230,15 @@ Use these as they are, or trim them. Don't add claims they don't make.
 > regenerable, expensive to get back, or worth a human look. Cleaning is a dry run by
 > default, uses the Trash or each tool's own cleanup command, and re-checks every item right
 > before touching it. It never removes a worktree with uncommitted, untracked or unpushed
-> work. The open-source CLI runs on macOS and Linux; a native Mac menu bar app is coming soon.
+> work. The open-source CLI runs on macOS and Linux; lysosome for Mac
+> puts it in your menu bar.
 
 **Boilerplate**
 
 > lysosome is the disk cleaner for the agentic coding era. The open-source lysosome CLI
 > (MIT, written in Rust) finds and safely reclaims disk used by dormant git worktrees, build
-> artifacts, package caches, local AI models, Docker and Xcode. A paid lysosome Mac app is in
-> development. Learn more at lysosome.dev.
+> artifacts, package caches, local AI models, Docker and Xcode. lysosome for Mac, a paid menu bar
+> app, adds one-click cleanup and Undo. Learn more at lysosome.dev.
 
 **Install line:** `brew install lysosome-dev/tap/lysosome`
 
@@ -244,6 +253,10 @@ a `--ly-*` custom property, with the light theme applied under
 --ly-color-bg  --ly-color-stain  --ly-color-tier-regenerable  --ly-color-tier-expensive
 --ly-color-tier-review  --ly-glow  --ly-font-family-display  --ly-radius-md  ...
 ```
+
+The file also sets the names every Hub Labs product shares (`--brand-ground`, `--brand-ink`, `--brand-accent`,
+`--brand-font-display`, `--brand-radius`, `--brand-ease`, ...) to the same values, so one tool can read any
+product. Write lysosome's own CSS against `--ly-*`.
 
 **Websites (lysosome.dev).** Vendor the file at a pinned brand commit and map local names
 to it, so the brand can change in one place:

@@ -8,12 +8,13 @@
   --ly-color-line: #2e2643;
   --ly-color-ink: #eee8f7;
   --ly-color-muted: #a99fbd;
-  --ly-color-faint: #6f6585;
+  --ly-color-faint: #8f84a8;
   --ly-color-stain: #ff4d7e;
   --ly-color-stain-ink: #1a0610;
   --ly-color-tier-regenerable: #6ef0b0;
   --ly-color-tier-expensive: #ffc15e;
   --ly-color-tier-review: #92a9ff;
+  --ly-color-error: #ff8f6b;
   --ly-glow: 0.55;
   --ly-font-family-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --ly-font-family-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -56,6 +57,27 @@
   --ly-shadow-panel: 0px 30px 80px -40px #00000099;
   --ly-shadow-float: 0px 24px 60px -24px #0000008c;
   --ly-shadow-glow-stain: 0px 0px 32px 0px #ff4d7e8c;
+  --ly-motion-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ly-motion-ease-drift: cubic-bezier(0.45, 0, 0.25, 1);
+  --ly-motion-dur: 180ms;
+  --ly-motion-dur-drift: 12s;
+  --brand-ground: #110d1a;
+  --brand-surface: #1a1526;
+  --brand-ink: #eee8f7;
+  --brand-muted: #a99fbd;
+  --brand-line: #2e2643;
+  --brand-accent: #ff4d7e;
+  --brand-accent-ink: #1a0610;
+  --brand-ok: #6ef0b0;
+  --brand-warn: #ffc15e;
+  --brand-error: #ff8f6b;
+  --brand-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --brand-font-text: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --brand-radius: 14px;
+  --brand-shadow: 0px 30px 80px -40px #00000099;
+  --brand-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --brand-dur: 180ms;
   color-scheme: dark;
 }
 
@@ -68,13 +90,24 @@
     --ly-color-line: #e1d9ec;
     --ly-color-ink: #1b1426;
     --ly-color-muted: #5f5573;
-    --ly-color-faint: #8d84a0;
+    --ly-color-faint: #6b6181;
     --ly-color-stain: #d11d54;
     --ly-color-stain-ink: #ffffff;
-    --ly-color-tier-regenerable: #0b8a57;
-    --ly-color-tier-expensive: #a35f00;
+    --ly-color-tier-regenerable: #077347;
+    --ly-color-tier-expensive: #955600;
     --ly-color-tier-review: #3a57d1;
+    --ly-color-error: #b23a12;
     --ly-glow: 0.2;
+    --brand-ground: #f6f3fa;
+    --brand-surface: #ffffff;
+    --brand-ink: #1b1426;
+    --brand-muted: #5f5573;
+    --brand-line: #e1d9ec;
+    --brand-accent: #d11d54;
+    --brand-accent-ink: #ffffff;
+    --brand-ok: #077347;
+    --brand-warn: #955600;
+    --brand-error: #b23a12;
     color-scheme: light;
   }
 }
@@ -87,12 +120,23 @@
   --ly-color-line: #e1d9ec;
   --ly-color-ink: #1b1426;
   --ly-color-muted: #5f5573;
-  --ly-color-faint: #8d84a0;
+  --ly-color-faint: #6b6181;
   --ly-color-stain: #d11d54;
   --ly-color-stain-ink: #ffffff;
-  --ly-color-tier-regenerable: #0b8a57;
-  --ly-color-tier-expensive: #a35f00;
+  --ly-color-tier-regenerable: #077347;
+  --ly-color-tier-expensive: #955600;
   --ly-color-tier-review: #3a57d1;
+  --ly-color-error: #b23a12;
   --ly-glow: 0.2;
+  --brand-ground: #f6f3fa;
+  --brand-surface: #ffffff;
+  --brand-ink: #1b1426;
+  --brand-muted: #5f5573;
+  --brand-line: #e1d9ec;
+  --brand-accent: #d11d54;
+  --brand-accent-ink: #ffffff;
+  --brand-ok: #077347;
+  --brand-warn: #955600;
+  --brand-error: #b23a12;
   color-scheme: light;
 }
