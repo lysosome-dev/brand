@@ -41,8 +41,8 @@ web fonts). PNGs from 16 to 1024 px are in [`logo/png/`](logo/png/).
 | | Token | Dark | Light | |
 |---|---|---|---|---|
 | <img src="design/swatches/ff4d7e.svg" width="20" alt=""> | `color.stain` | `#ff4d7e` | `#d11d54` | the organelle, primary actions, links |
-| <img src="design/swatches/6ef0b0.svg" width="20" alt=""> | `color.tier.regenerable` | `#6ef0b0` | `#0b8a57` | cheap to rebuild |
-| <img src="design/swatches/ffc15e.svg" width="20" alt=""> | `color.tier.expensive` | `#ffc15e` | `#a35f00` | costly to get back |
+| <img src="design/swatches/6ef0b0.svg" width="20" alt=""> | `color.tier.regenerable` | `#6ef0b0` | `#077347` | cheap to rebuild |
+| <img src="design/swatches/ffc15e.svg" width="20" alt=""> | `color.tier.expensive` | `#ffc15e` | `#955600` | costly to get back |
 | <img src="design/swatches/92a9ff.svg" width="20" alt=""> | `color.tier.review` | `#92a9ff` | `#3a57d1` | a human should look first |
 | <img src="design/swatches/110d1a.svg" width="20" alt=""> | `color.bg` | `#110d1a` | `#f6f3fa` | the slide |
 | <img src="design/swatches/eee8f7.svg" width="20" alt=""> | `color.ink` | `#eee8f7` | `#1b1426` | text |
