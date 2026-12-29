@@ -12,6 +12,7 @@ waits and never changes a byte of output.
 A step is typed exactly as it runs, and run with `sh -c` in --cwd, so `~` expands to the HOME given with --env.
 """
 import argparse
+import fcntl
 import json
 import os
 import pty
@@ -19,13 +20,8 @@ import select
 import struct
 import subprocess
 import sys
+import termios
 import time
-
-try:
-    import fcntl
-    import termios
-except ImportError:  # not on Windows
-    sys.exit("record-asciicast.py needs a Unix pty")
 
 PROMPT = "\x1b[38;2;255;77;126m❯\x1b[0m "  # stain red, from tokens.json color.stain
 

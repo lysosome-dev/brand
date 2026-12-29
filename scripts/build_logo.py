@@ -76,7 +76,7 @@ def load_bricolage(opsz):
 
 
 def outline(text, size, opsz=24, tracking=-0.03):
-    """Return (svg path d, advance width, x-height, cap metrics) for text at `size` px, baseline y=0."""
+    """Return (svg path d, ink bounds, x-height) for text at `size` px, baseline y=0."""
     font, data = load_bricolage(opsz)
     upem = font["head"].unitsPerEm
     face = hb.Face(data)
@@ -98,7 +98,6 @@ def outline(text, size, opsz=24, tracking=-0.03):
         gs[name].draw(tp)
         gs[name].draw(TransformPen(bp, (scale, 0, 0, -scale, (x + pos.x_offset) * scale, -pos.y_offset * scale)))
         x += pos.x_advance + track
-    width = (x - track) * scale
     os2 = font["OS/2"]
     # ink bounds (y down): xmin, ymin (top of ascender, negative), xmax, ymax (descender bottom)
     return pen.getCommands(), bp.bounds, os2.sxHeight * scale
