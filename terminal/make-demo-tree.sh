@@ -35,8 +35,6 @@ wt shop-web agent/spike-auth "$W/shop-web/spike-auth" 70 1 0; fill "$W/shop-web/
 wt api-server agent/rate-limits "$W/api-server/rate-limits" 39 0 1; fill "$W/api-server/rate-limits/target" 27 3
 wt api-server agent/otel-traces "$W/api-server/otel-traces" 66 0 0; fill "$W/api-server/otel-traces/target" 31 0
 wt api-server claude/refactor-db "$D/code/api-server/.claude/worktrees/refactor-db" 35 0 1; fill "$D/code/api-server/.claude/worktrees/refactor-db/target" 18 6
-# make everything old except docs-site
-for p in shop-web api-server ml-notebooks ios-app; do :; done
 age "$D/code/shop-web" 95; age "$D/code/api-server" 61; age "$D/code/ml-notebooks" 140; age "$D/code/ios-app" 48; age "$D/code/docs-site" 3
 age "$W/shop-web/checkout-v2" 52; age "$W/shop-web/fix-cart-rounding" 44; age "$W/shop-web/spike-auth" 70
 age "$W/api-server/rate-limits" 39; age "$W/api-server/otel-traces" 66; age "$D/code/api-server/.claude/worktrees/refactor-db" 35
